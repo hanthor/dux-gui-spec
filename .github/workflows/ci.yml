@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frontmatter, links, audit headers
+        run: python3 -I scripts/validate-docs.py
+      - name: Counts and index are generated, not hand-written
+        run: |
+          scripts/counts.sh --check
+          scripts/gen-index.sh --check
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck qt6-declarative-dev-tools desktop-file-utils
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+      - name: Python scripts compile
+        run: python3 -I -m py_compile scripts/validate-plugin.py scripts/validate-theme.py scripts/validate-docs.py
+      - name: Templates validate
+        run: |
+          python3 -I scripts/validate-plugin.py templates/dms-widget-plugin
+          python3 -I scripts/validate-theme.py templates/dux-theme/theme.json
+          scripts/lint-app.sh templates/dms-widget-plugin
+          scripts/lint-app.sh templates/gtk4-python
+          scripts/lint-app.sh templates/qt-quick
+          desktop-file-validate templates/gtk4-python/*.desktop templates/qt-quick/*.desktop
+      - name: lint-app must flag a bad fixture
+        run: |
+          mkdir -p /tmp/bad && printf '#include <QSystemTrayIcon>\nint main(){ qputenv("QT_QPA_PLATFORM","xcb"); }\n' > /tmp/bad/a.cpp
+          if scripts/lint-app.sh /tmp/bad; then echo "expected findings"; exit 1; fi
+      - name: Icon names list is sane
+        run: test "$(wc -l < reference/material-symbols-names.txt)" -gt 1000
