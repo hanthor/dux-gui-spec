@@ -1,5 +1,7 @@
 # Tokens: spacing, type, icon sizes, radius
 
+> The exact, complete table (all sizes, motion, elevation, which property supplies each) is [design-tokens.md](design-tokens.md); this page is the short form. Values missing below: `fontSizeDisplay` 36, `fontSizeDisplayLarge` 57, `buttonHeightXXS` 28, `cornerRadiusXXS` 2.
+
 Source of truth: `quickshell/Common/Theme.qml` in duxlabs-dev/dux-shell
 (formerly AvengeMedia/DankMaterialShell; see [../reference/dux-history.md](../reference/dux-history.md)),
 checked at v2.2-beta. Plugins and shell code use `Theme.*`; apps that embed the

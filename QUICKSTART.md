@@ -10,7 +10,7 @@ mkdir -p ~/.config/dms/plugins && cp -r templates/dms-widget-plugin ~/.config/dm
 python3 -I scripts/validate-plugin.py ~/.config/dms/plugins/NiriWorkspaceHint     # manifest rules
 scripts/lint-app.sh ~/.config/dms/plugins/NiriWorkspaceHint                        # qmlformat parse, Theme tokens, i18n, icons
 dms ipc call plugin-scan scan      # or Settings > Plugins > Scan; then add the widget to a bar section
-dms ipc call plugin-scan reload niriWorkspaceHint   # docs say `plugins reload <id>`: run `dms ipc list` for your version
+dms ipc call plugins reload niriWorkspaceHint       # hot-reload after an edit (`plugin-scan reload <id>` is equivalent; both exist, see reference/open-questions.md #2)
 ```
 Details: [skills/dux-plugin-authoring](skills/dux-plugin-authoring/SKILL.md). **Verified**: `validate-plugin.py` clean on the template and on
 15 of 17 upstream examples (2 lack `capabilities`), `qmlformat` parses it, `check-icons.sh` clean. **Not verified**: loading in a running `dms`.
@@ -53,7 +53,7 @@ WAYLAND_DEBUG=client ./target/debug/niri-layer-shell-example 2>&1 | grep -E 'get
 
 ## Everyone: before calling it done
 - [ ] `scripts/lint-app.sh <dir>` clean (or each finding understood); deeper pass [skills/dux-audit](skills/dux-audit/SKILL.md)
-- [ ] app-id == desktop file name; window usable at 360 px wide; works with no tray
+- [ ] app-id == desktop file name; window usable at 480 px wide (360 if you can); works with no tray
 - [ ] colors only from tokens / named colors; flip dark/light and change the wallpaper: it follows ([skills/theming-matugen](skills/theming-matugen/SKILL.md))
 - [ ] layer surfaces have a namespace; `niri msg layers` shows it; a fullscreen window does not leave your overlay stranded
 - [ ] packaging: [skills/packaging](skills/packaging/SKILL.md); plugins/themes: [skills/dux-registry-publishing](skills/dux-registry-publishing/SKILL.md)

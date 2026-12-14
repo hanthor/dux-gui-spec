@@ -26,13 +26,13 @@ window-rule {
     default-window-height { fixed 500; }
     open-on-output "DP-1"      open-on-workspace "chat"     open-maximized true
     min-width 480      max-width 900                   // clamp what the app may ask for
-    block-out-from "screencast"                        // password managers, messengers
+    block-out-from "screencast"                        // password managers, messengers; "screen-capture" also blocks screenshot tools
     geometry-corner-radius 12   clip-to-geometry true
     background-effect { blur true }                    // since 26.04; window must be semitransparent
 }
 layer-rule {
     match namespace="^myshell:bar$"                    // layer-shell surfaces
-    block-out-from "screencast"                        // `kind="hide"` only on newer niri (DMS probes `supports("layer-block-out-kind")`)
+    block-out-from "screencast"                        // `kind="hide"` is "next release" text (DMS probes `supports("layer-block-out-kind")`)
     shadow { on }   geometry-corner-radius 12   place-within-backdrop true
 }
 ```
@@ -50,5 +50,7 @@ or Settings > Interface style > Floating windows > Open floating (stored in `dms
 - DMS owns `~/.config/niri/dms/*.kdl` (`layout`, `colors`, `windowrules`, `binds`, ...) and the user's `config.kdl` `include`s them. Generated files start with a "DO NOT EDIT" banner; custom rules go elsewhere.
 - Generates a global `window-rule { geometry-corner-radius; clip-to-geometry true; tiled-state true; draw-border-with-background false }`, per-app rules for its own app-ids (`dev.duxlabs.shell`, `dev.duxlabs.files`, `dev.duxlabs.calendar`, legacy `com.danklinux.dms`), and layer-rules for `dms:*` namespaces (xray/blur excludes, screencast block-out).
 - `dms config windowrules ...` and the `window-rules` IPC target edit rules (core/cmd/dms/commands_windowrules.go). Capabilities are probed (`supports("...")`) because rule keys vary by niri version.
+
+Re-verified against niri main `87b8944` on 2026-12 ([../../reference/open-questions.md](../../reference/open-questions.md)): match = any `match`, no `exclude`; `popups {}` and the layer `layer=` matcher are 26.04; several `open-on-output` lines, `on-xdg-activate`, `grab-mouse-when-focused` are "next release".
 
 Pitfall: rules change with niri releases (`Since:` tags in the wiki). Probe or document the minimum niri version.

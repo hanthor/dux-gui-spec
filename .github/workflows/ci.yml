@@ -35,5 +35,9 @@ jobs:
         run: |
           mkdir -p /tmp/bad && printf '#include <QSystemTrayIcon>\nint main(){ qputenv("QT_QPA_PLATFORM","xcb"); }\n' > /tmp/bad/a.cpp
           if scripts/lint-app.sh /tmp/bad; then echo "expected findings"; exit 1; fi
+      - name: lint-app literal-spacing rule has a bad and a good fixture
+        run: |
+          scripts/lint-app.sh scripts/fixtures/good-qml-tokens
+          if scripts/lint-app.sh scripts/fixtures/bad-qml-literals; then echo "expected findings"; exit 1; fi
       - name: Icon names list is sane
         run: test "$(wc -l < reference/material-symbols-names.txt)" -gt 1000

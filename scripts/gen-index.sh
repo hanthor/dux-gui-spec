@@ -27,6 +27,10 @@ gen() {
       echo "- [$f]($f) - $t"
     done
   done
+  echo; echo "## reference/core-apps (measured core-app pages)"; echo
+  for f in reference/core-apps/*.md; do
+    echo "- [$f]($f) - $(grep -m1 '^# ' "$f" | sed 's/^# //')"
+  done
   echo; echo "## Audits"; echo
   for f in audits/*.md; do
     case "$f" in audits/TEMPLATE.md) continue;; esac

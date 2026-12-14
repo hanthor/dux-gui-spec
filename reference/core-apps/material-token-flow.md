@@ -1,0 +1,24 @@
+# Core flow: matugen -> Material 3 roles -> `Theme` -> every surface
+
+> **Source**: https://github.com/duxlabs-dev/dux-shell @ 7c1023d (`quickshell/Common/Theme.qml` = `T:N`, `quickshell/matugen/templates/`), dux-qml-common @ 416b005 (`DCommon/Common/{Tonal,Hct,Contrast,Surface,Shape}.js`, `Style.qml`). Targets and per-app files: [../../tokens/color-roles.md](../../tokens/color-roles.md), [../../audits/dms-theme-matugen.md](../../audits/dms-theme-matugen.md). Exact values: [../../tokens/design-tokens.md](../../tokens/design-tokens.md).
+
+## Pipeline
+1. **Pick a source**: `Theme.setDesiredTheme(kind, value, isLight, iconTheme, matugenType, stockColors)` (`T:1827`) with kind wallpaper / hex primary / stock or custom theme. Stock and custom themes skip matugen (`StockThemes`, `customThemeData`, `T:246-254`).
+2. **Generate** (dynamic only): `dms matugen queue --state-dir ~/.cache/dms --shell-dir ... --kind --value --mode --icon-theme --matugen-type` (`T:1857`) runs `matugen` with the shell's templates. Schemes offered: `scheme-tonal-spot` (default), `-vibrant`, `-content`, `-expressive`, `-fidelity`, `-fruit-salad`, `-monochrome`, `-neutral`, `-rainbow`, `-smart` (picks by wallpaper); some are spec-2025 only (`T:256-310`). Source-colour pick modes: dominant, colorful, darkest, lightest, most/least saturated, most vivid (`T:326-348`).
+3. **Output**: `quickshell/matugen/templates/dank.json` fills `~/.cache/dms/dms-colors.json` with `mode`, `dank16.color0-15` (`dark`/`light`/`default` each) and `colors.{dark,light}.<m3_role_snake_case>` (background, error, error_container, inverse_*, on_*, primary...). Other templates write niri `dms/colors.kdl`, `gtk-{3,4}.0/dank-colors.css`, qt5ct/qt6ct, KDE colour schemes, kitty, foot, ghostty, alacritty, wezterm, nvim, vscode, firefox, zen, vesktop, fcitx5, emacs, zed (list: `ls quickshell/matugen/templates`).
+4. **Load**: a `FileView` on `dms-colors.json` reloads on change; identical text is skipped (`T:2506-2533`); in "smart" mode the file's `mode` flips light/dark (`T:2516-2521`). Parse errors show a toast "Dynamic colors parse error: %1"; reload retries 3 times.
+5. **Roles**: `Theme.primary`, `secondary`, `tertiary`, `surface`, `surfaceVariant`, `outline`, `surfaceContainer{Lowest..Highest}`, `error`, ... are plain bindings to `currentThemeData` (`T:358-376`). Missing roles are synthesised (`outlineVariant` = outline at 0.6, `surfaceContainerLow` blended, ...).
+6. **DMS tiers on top** (`T:381-420`): `Tonal.surfaceLadder` -> host / card / chip / nested; light surfaces get a re-derived ladder (white cards on a dimmed host); "pure black" dark option; containers `primaryContainer`, `secondaryContainer`, `tertiaryContainer` softened and pushed apart from their neighbours until contrast >= 1.15 (`standApart`, `selectedContainerDistinction`); `Contrast.readableOn()` picks text colours (`tooltipText`, `foregroundColor(base)`).
+7. **Consumers**: QML reads `Theme.*`; GTK/Qt/terminals read the generated files; non-shell Qt apps on DCommon read `dms-colors.json` + `dms-typography.json` themselves (Dux Files, `Common/Theme.qml:49`).
+
+## Rules the core apps obey
+- Roles by purpose, not by colour: accent actions `primary`/`onPrimary`; tonal selection `secondaryContainer`/`onSecondaryContainer`; errors `error`/`errorContainer`; outlines `outline` (1 px) with `outlineMedium`/`outlineStrong` only when the user turns on layer outlines.
+- Surfaces by nesting: host -> card -> chip -> nested chip. A control on a card is a chip; a control on a chip is a nested chip.
+- State layers over the content colour: hover 0.08, focus 0.10, pressed 0.10, drag 0.16; disabled content `onSurface` 0.38; "pending" 0.6; ripple optional (`enableRippleEffects`).
+- Text colours via `Theme.foregroundColor(surface)` so user surface overrides keep contrast; never a literal except `lockScreenContentColor`, `screenOffColor`, contrast pair constants.
+- Radius via named tokens scaled by the user's radius strength; pills via `fullRadius(w, h)`; windows `windowRadius` (shared with niri via `geometry-corner-radius`).
+- Motion via `expressiveCurves` + `expressiveDurations` (spatial = move/resize with overshoot, effects = fade/colour); everything off when `reduceMotion`.
+- Blur and translucency are opt-in: `popupTransparency`, `floatingWindowTransparency`, `blurEnabled` (needs `ext-background-effect-v1`); blur border drawn so rounded edges stay clean (docs `compositor-blur.mdx`).
+
+## Apps that are not QML
+GTK4/libadwaita: import `dank-colors.css` (named colours `accent_bg_color`, `window_bg_color`, `headerbar_bg_color`, `sidebar_bg_color`, `card_bg_color`, mapped from M3 containers) or use `adw-gtk3`; GTK >= 4.22 recolours open windows live. Qt: qt6ct/qtengine/KColorScheme. Details and checklists: [../../skills/theming-matugen/SKILL.md](../../skills/theming-matugen/SKILL.md).

@@ -42,7 +42,7 @@ ShellRoot {
 
 ## Dux runtime differences (dux-qt-base, UPSTREAM.md)
 Fork of quickshell master `9b0f339b` + cherry-picked PRs; keeps QML imports/pragmas/IPC; loads into the app's own
-process under its own name, supports apps that are not shells (`dfiles qs`). Requires Qt 6.8+.
+process under its own name, supports apps that are not shells (`dfiles qs`). Requires Qt 6.8+ to build (install docs advise 6.10+: older Qt crashes the lock screen on fractional-scale outputs).
 
 ## Tooling
 `qmlformat` (parses QML: used by lint-app.sh), `qmllint` needs import paths for `qs.*` (set `-I` to the shell root).

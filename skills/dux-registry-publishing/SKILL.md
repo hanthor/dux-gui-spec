@@ -5,7 +5,7 @@ description: Publish a Dux plugin or theme to the official registry (duxlabs-dev
 
 # Skill: publishing to the Dux registry
 
-Source: https://duxlabs.dev/docs/contributing-registry (v2.1, 2026-12-14). Directory UI: https://duxlabs.dev/plugins (docs say "plugins.duxlabs.dev" in the in-repo skill; unverified which is canonical).
+Source: https://duxlabs.dev/docs/contributing-registry (v2.1, 2026-12-14). Directory UI: https://duxlabs.dev/plugins is canonical (plugins.duxlabs.dev 301-redirects to it; [../../reference/open-questions.md](../../reference/open-questions.md) #3).
 
 ## Plugin entry
 1. Fork `duxlabs-dev/dux-plugin-registry`. Create `plugins/<github-user>-<plugin-name>.json` (lowercase, hyphens).

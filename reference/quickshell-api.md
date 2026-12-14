@@ -21,5 +21,5 @@ so everything below was read from `src/`.
 | CLI | `qs -c <name>` / `-p <path>`, `qs list`, `qs kill`, `qs log`, `qs ipc ...` | parsecommand.cpp:150-258 |
 | QML import root | `qs.<Dir>` resolves directories under the shell's root (DMS: `qs.Common`, `qs.Services`, `qs.Widgets`, `qs.Modules.*`, `qs.DCommon.*`) | DMS tree |
 
-Min Qt: dux-qt-base requires Qt 6.8+ (BUILD.md). Plain quickshell: see its BUILD.md.
+Min Qt: dux-qt-base requires Qt 6.8+ (BUILD.md:181); the install docs say build against 6.10+ (lock screen on fractional-scale outputs). Private Qt APIs: rebuild after each Qt update. Plain quickshell: see its BUILD.md.
 Upstream licence LGPL-3.0; dux-qt-base is a fork (UPSTREAM.md).

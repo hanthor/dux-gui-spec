@@ -12,6 +12,7 @@ skills=$(n skills -mindepth 2 -maxdepth 2 -name SKILL.md)
 components=$(n components -maxdepth 1 -name '*.md')
 tokens=$(n tokens -maxdepth 1 -name '*.md')
 reference=$(n reference -maxdepth 1 -type f)
+coreapps=$(n reference/core-apps -maxdepth 1 -name '*.md')
 audits=$(n audits -maxdepth 1 -name '*.md' ! -name TEMPLATE.md ! -name README.md)
 templates=$(n templates -mindepth 1 -maxdepth 1 -type d)
 scripts=$(n scripts -maxdepth 1 -type f)
@@ -25,6 +26,7 @@ block() {
 | Component pages (\`components/\`) | $components |
 | Token pages (\`tokens/\`) | $tokens |
 | Reference files (\`reference/\`) | $reference |
+| Core-app pages (\`reference/core-apps/\`) | $coreapps |
 | Real-artifact audits (\`audits/\`, excl. template) | $audits |
 | Verified templates (\`templates/\`) | $templates |
 | Scripts (\`scripts/\`) | $scripts |
@@ -46,5 +48,5 @@ case "${1:-}" in
     if [ "$cur" = "$(block)" ]; then echo "counts: up to date"; else echo "counts: README.md block is stale; run scripts/counts.sh --write" >&2; exit 1; fi ;;
   *)
     echo "skills=$skills"; echo "components=$components"; echo "tokens=$tokens"
-    echo "reference=$reference"; echo "audits=$audits"; echo "templates=$templates"; echo "scripts=$scripts" ;;
+    echo "reference=$reference"; echo "core_apps=$coreapps"; echo "audits=$audits"; echo "templates=$templates"; echo "scripts=$scripts" ;;
 esac

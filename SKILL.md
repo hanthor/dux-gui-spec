@@ -18,6 +18,7 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 | Settings page for a plugin or Dux itself | `skills/dux-settings-panels/SKILL.md` |
 | Publish a plugin/theme | `skills/dux-registry-publishing/SKILL.md` |
 | Bar, popout, OSD, notifications, lock, launcher, settings window | `skills/dux-ui-pieces/SKILL.md` |
+| Make a new app look and feel like the Dux core apps (measured numbers, checklist) | `skills/dux-look-and-feel/SKILL.md` |
 | Does my app/plugin feel native? (audit + fix loop) | `skills/dux-audit/SKILL.md` (quick pass: `scripts/lint-app.sh <dir>`) |
 | What "native" means here | `skills/dux-native-ness/SKILL.md` |
 | GTK4/libadwaita app | `skills/gtk4-app-on-niri/SKILL.md` |
@@ -36,7 +37,7 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 
 | You need | Read this |
 |----------|-----------|
-| Spacing, font, icon, radius values | `tokens/spacing-type-radius.md` |
+| Spacing, font, icon, radius, motion, elevation values (exact, with the supplying `Theme` property) | `tokens/design-tokens.md` (short form: `tokens/spacing-type-radius.md`) |
 | Color roles, matugen outputs | `tokens/color-roles.md` |
 | Layer-shell values, `dms:` namespaces | `tokens/layer-shell.md` |
 | A widget/component's props | `components/<name>.md` |
@@ -44,7 +45,8 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 | Dux/DMS rename history | `reference/dux-history.md` |
 | IPC (`dms ipc`, socket, niri) | `reference/dms-ipc.md`, `reference/niri-concepts.md` |
 | Quickshell API facts | `reference/quickshell-api.md` |
-| What is NOT verified | `reference/unverified.md` |
+| What is NOT verified / what was resolved | `reference/unverified.md`, `reference/open-questions.md` |
+| How the core apps (bar, launcher, control center, notifications, OSD, lock, settings, Files) are built | `reference/core-app-conventions.md`, `reference/core-apps/<app>.md` |
 | "How does real artifact X do Y?" | `audits/<name>.md` (list in INDEX.md) |
 | Starting files | `templates/<lane>/` |
 
@@ -52,6 +54,6 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 
 - QML: `Theme.*` tokens only (no hex, no pixel literals); `I18n.tr`/`I18n.trFor("<pluginId>", ...)`; D* widgets from `qs.DCommon.Widgets`, never deprecated `Dank*`.
 - Every layer surface gets a namespace `<project>:<surface>`; Top for chrome, Overlay to beat fullscreen, keyboard `None` unless typing.
-- Apps: app-id == reverse-DNS desktop file name; work at 360 px wide; no tray dependence; portals for dialogs; named colors only.
+- Apps: app-id == reverse-DNS desktop file name; usable at 480 px wide (core apps' minimum; 360 is the GNOME floor, reference/core-app-conventions.md); no tray dependence; portals for dialogs; named colors only.
 - Validate before claiming done: `scripts/validate-plugin.py`, `scripts/validate-theme.py`, `scripts/lint-app.sh`, `scripts/check-icons.sh`.
 - Say "unverified" for anything not read in source or docs.

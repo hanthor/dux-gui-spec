@@ -8,8 +8,9 @@ description: How niri negotiates window decorations (xdg-decoration, prefer-no-c
 ## What niri does (verified in docs)
 - Default (no `prefer-no-csd`): clients keep their own decorations (CSD). niri draws focus ring/border *behind* them as a solid rectangle.
 - `prefer-no-csd` in config: niri asks clients to omit CSD via xdg-decoration and sets the **tiled** state; clients that negotiate SSD get a ring/border *without* a solid background. Clients that explicitly demand CSD are honoured. Restart apps after toggling (Configuration:-Miscellaneous.md:99-113).
-- `tiled-state` window rule overrides the tiled flag (Window-Rules.md:1005-1020): tiled clients are expected to square corners and hide CSD shadows; terminals drop size-snapping.
-- `draw-border-with-background` rule fixes apps without xdg-decoration (Window-Rules.md:845-852).
+- niri advertises `zxdg_decoration_manager_v1` only when `prefer-no-csd` is set (Development:-Releasing-niri.md:145): without it a client cannot negotiate SSD at all and always draws its own chrome.
+- `tiled-state` window rule overrides the tiled flag (Window-Rules.md:1001-1020): tiled clients are expected to square corners and hide CSD shadows; terminals drop size-snapping.
+- `draw-border-with-background` rule fixes apps without xdg-decoration (Window-Rules.md:843-852).
 - niri draws **no title bars**: "SSD" on niri means "no client chrome, ring/border only". Maximize-to-edges tells the client it is maximized; it should square corners.
 
 ## Client rules
@@ -29,4 +30,4 @@ description: How niri negotiates window decorations (xdg-decoration, prefer-no-c
 | Electron | Application-Issues.md covers Wayland flags | docs |
 | SDL2 games | niri works around an SDL2 bug when `prefer-no-csd` is on (Misc.md:109-111) | docs |
 
-Known app bugs listed by niri: WezTerm picks a wrong size when tiled (comment out `prefer-no-csd`), OBS needs `min-width` rule under SSD (Window-Rules.md:1177).
+Known app bugs listed by niri: WezTerm picks a wrong size when tiled (comment out `prefer-no-csd`), OBS needs `min-width` rule under SSD (Window-Rules.md:1177-1181).

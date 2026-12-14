@@ -24,7 +24,7 @@ Generated on each theme change: `~/.config/gtk-{3,4}.0/dank-colors.css`, `~/.con
 - GTK preferred route: install `adw-gtk3`; Apply patches copies in `~/.local/share/themes` and switches `adw-gtk3`/`adw-gtk3-dark` with dark mode.
   Fallback: `@import url("dank-colors.css");` in gtk.css. libadwaita/GTK4: GTK >= 4.22 recolors open apps immediately (DMS toggles reduced-motion to force a re-read); older GTK4 needs restart or `DMS_ENABLE_GTK_REFRESH`. `dms doctor` shows the mode.
 - Qt: `QT_QPA_PLATFORMTHEME` = `gtk3` (no packages), `qt6ct` (set it and `QT_QPA_PLATFORMTHEME_QT6`), or `qtengine` (only the first var). Set in `~/.config/environment.d/90-dms.conf`, or `systemctl --user edit dms` (`Environment=`), or niri `environment {}`. **KDE/Plasma: never in environment.d.** Dolphin needs `qt6ct-kde` or qtengine (KColorScheme "Dank Shell (matugen)").
-- Flatpak theming: the docs do not cover it (unverified).
+- Flatpak theming: Dux documents only `flatpak override --user --filesystem=xdg-cache/dms:ro <app>` so a sandboxed Dux app can read `dms-colors.json` (dcal docs); host `~/.config/gtk-4.0/dank-colors.css` needs `--filesystem=xdg-config/gtk-4.0:ro` (Flatpak convention, unverified under DMS). Without access, follow the portal `color-scheme` and ship stock Adwaita/Qt colours.
 
 ## GTK4 / libadwaita
 - DMS writes `~/.config/gtk-4.0/dank-colors.css` (and gtk-3.0) defining libadwaita named colors.

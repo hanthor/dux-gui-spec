@@ -12,7 +12,8 @@ short path plus what upstream does not say** (niri-specific and lint).
 ## Workflow
 1. Pick the type by surface (components/plugin-component.md table): `widget` bar/dock pill (+popout, +Control Center),
    `daemon` background, `launcher` search provider (needs `trigger`), `desktop` draggable widget, `dash` tab,
-   `dashCard`, `composite` (several `components`).
+   `dashCard`, `lyrics` (data-only provider, DMS >= 2.0.0), `iconFolders` (data-only folder-colour recipes, DMS >= 2.2.0), `composite` (several
+   `components`). Admin policy can load only `/etc/xdg/quickshell/dms-plugins` (`disable_user_plugins`); reproducible installs: `dms plugins lock|restore` (docs `plugins-overview.mdx`).
 2. Copy [../../templates/dms-widget-plugin](../../templates/dms-widget-plugin) to `~/.config/dms/plugins/<Name>/`
    (`Paths.config + "/plugins"`, PluginService.qml:25; system dir `/etc/xdg/quickshell/dms-plugins`, :28).
 3. Manifest rules (schema `quickshell/PLUGINS/plugin-schema.json`): required `id name description version author type capabilities`
@@ -20,7 +21,7 @@ short path plus what upstream does not say** (niri-specific and lint).
    `permissions` from `settings_read settings_write process network`; `settings_write` is required when `settings` is set;
    `requires_dms` like `>=2.0.0`; `dependencies` (not deprecated `requires`).
 4. Validate: `python3 -I scripts/validate-plugin.py <dir>` and `scripts/lint-app.sh <dir>`.
-5. Load: Settings > Plugins > Scan, or `dms ipc plugin-scan scan|reload <id>|status <id>`; add the widget to a bar section.
+5. Load: Settings > Plugins > Scan, or `dms ipc call plugin-scan scan` (new dir) / `dms ipc call plugins reload <id>` (edited; `plugin-scan reload <id>` also works); add the widget to a bar section.
 6. Iterate with `dms qs -v -p <shell.qml>` logs.
 
 ## Conventions that review will check

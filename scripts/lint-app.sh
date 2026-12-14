@@ -36,6 +36,16 @@ hits() {
 SRC_INC=(--include='*.c' --include='*.h' --include='*.cpp' --include='*.cc' --include='*.hpp'
          --include='*.vala' --include='*.py' --include='*.rs' --include='*.js' --include='*.go' --include='*.qml')
 
+
+# qml_literals: core apps use Theme/Metrics tokens for spacing, radius, margins, padding and icon size:
+# 0 literals vs ~900 token uses across bar, dock, control center, notifications, launcher, OSD, lock, settings, Dux Files
+# (reference/core-app-conventions.md). Literal 0 is fine. Only unquoted bare integers on the whole value are flagged.
+qml_literals() {
+  section "Hardcoded spacing/radius/size (use Theme.spacing*/cornerRadius*/iconSize*)"
+  hits '^\s*(spacing|radius|[a-zA-Z]*[mM]argin|[a-zA-Z]*[pP]adding|anchors\.margins|size|iconSize)\s*:\s*[1-9][0-9]*\s*(//.*)?$' \
+       'use Theme.spacingXS..XL, Theme.cornerRadius*, Theme.iconSize*; surface-specific sizes belong in one Metrics singleton (reference/core-app-conventions.md)' 10 --include='*.qml'
+}
+
 kind=""
 [ -f plugin.json ] && kind="shell-plugin"
 [ -z "$kind" ] && find . -name plugin.json -not -path '*/.git/*' -print -quit | grep -q . && kind="shell-plugin-tree"
@@ -69,6 +79,8 @@ if [ "$kind" = shell-plugin ] || [ "$kind" = shell-plugin-tree ]; then
 
   section "Hardcoded font/icon sizes (use Theme.fontSize*/iconSize*)"
   hits 'font\.pixelSize\s*:\s*[0-9]+' 'use Theme.fontSizeSmall/Medium/Large (scaled by the user font scale)' 10 --include='*.qml'
+
+  qml_literals
 
   section "Deprecated Dank* widgets"
   hits '^\s*Dank(Icon|Button|Slider|Toggle|TextField|ListView|GridView|Flickable|Dropdown)\s*\{' \
@@ -120,6 +132,8 @@ else
   # @define-color lines are palette definitions (allowed); only raw uses are findings.
   hits '^[^@]*(#[0-9a-fA-F]{6}\b|rgba?\(\s*[0-9]+)' \
        'use @define-color named colors / palette roles so matugen (gtk dank-colors.css, qt6ct, kcolorscheme) can recolor' 8 --include='*.css' --include='*.blp' --include='*.ui' --include='*.qss' --include='*.qml'
+
+  if find . -name '*.qml' -not -path '*/.git/*' -not -path '*/build/*' -print -quit | grep -q .; then qml_literals; fi
 
   section "Layer-shell clients: namespace + layer"
   ls_users=$(grep -rlE "${EXCL[@]}" 'init_layer_shell|gtk_layer_init_for_window|LayerShell|WlrLayershell|layer_shell|PanelWindow' "${SRC_INC[@]}" . 2>/dev/null | head -50)

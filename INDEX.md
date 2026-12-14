@@ -6,6 +6,7 @@
 |-------|----------|
 | [decorations-csd-ssd](skills/decorations-csd-ssd/SKILL.md) | an app shows double title bars, wrong corners, a missing title bar, or when building a custom window chrome. |
 | [dux-audit](skills/dux-audit/SKILL.md) | asked to audit, review, polish or "make niri-friendly" an app or plugin, or before releasing one. |
+| [dux-look-and-feel](skills/dux-look-and-feel/SKILL.md) | building or restyling any Dux-facing UI, or when an app "works but looks off" next to the shell. |
 | [dux-native-ness](skills/dux-native-ness/SKILL.md) | designing or reviewing any GUI for Dux, or when an app "looks off" or misbehaves on Dux/niri. |
 | [dux-plugin-authoring](skills/dux-plugin-authoring/SKILL.md) | asked to build, extend or review a plugin, bar module, launcher provider or settings panel for DankMaterialShell/Dux Shell. |
 | [dux-registry-publishing](skills/dux-registry-publishing/SKILL.md) | releasing a plugin or theme, or when a registry PR fails validation. |
@@ -26,6 +27,7 @@
 ## tokens
 
 - [tokens/color-roles.md](tokens/color-roles.md) - Tokens: color roles and the matugen pipeline
+- [tokens/design-tokens.md](tokens/design-tokens.md) - Tokens: exact design values and the property that supplies each
 - [tokens/layer-shell.md](tokens/layer-shell.md) - Tokens: layer-shell values and DMS namespaces
 - [tokens/spacing-type-radius.md](tokens/spacing-type-radius.md) - Tokens: spacing, type, icon sizes, radius
 
@@ -43,12 +45,26 @@
 
 ## reference
 
+- [reference/core-app-conventions.md](reference/core-app-conventions.md) - Core-app conventions: the Dux house style, measured
 - [reference/dms-ipc.md](reference/dms-ipc.md) - Dux IPC: three planes
 - [reference/dux-history.md](reference/dux-history.md) - Dux Shell, formerly DankMaterialShell (history, verified 2026-12-14)
 - [reference/material-symbols-names.txt](reference/material-symbols-names.txt) - material-symbols-names.txt
 - [reference/niri-concepts.md](reference/niri-concepts.md) - niri concepts an app or shell piece must know
+- [reference/open-questions.md](reference/open-questions.md) - Open questions: resolved and still open (research pass 2026-12)
 - [reference/quickshell-api.md](reference/quickshell-api.md) - Quickshell API facts used by this spec
 - [reference/unverified.md](reference/unverified.md) - What this spec could not verify (read before trusting a detail)
+
+## reference/core-apps (measured core-app pages)
+
+- [reference/core-apps/bar-dock.md](reference/core-apps/bar-dock.md) - Core app: bar and dock
+- [reference/core-apps/control-center.md](reference/core-apps/control-center.md) - Core app: control center (quick settings popout)
+- [reference/core-apps/dux-files.md](reference/core-apps/dux-files.md) - Core app: Dux Files (file manager, the one non-shell suite app)
+- [reference/core-apps/launcher.md](reference/core-apps/launcher.md) - Core app: launcher (Spotlight modal, spotlight bar)
+- [reference/core-apps/lock-screen.md](reference/core-apps/lock-screen.md) - Core app: lock screen
+- [reference/core-apps/material-token-flow.md](reference/core-apps/material-token-flow.md) - Core flow: matugen -> Material 3 roles -> `Theme` -> every surface
+- [reference/core-apps/notifications.md](reference/core-apps/notifications.md) - Core app: notification popups and notification center
+- [reference/core-apps/osd.md](reference/core-apps/osd.md) - Core app: on-screen displays (OSD) and toast
+- [reference/core-apps/settings-app.md](reference/core-apps/settings-app.md) - Core app: settings (DMS Settings window, and Dux Files settings)
 
 ## Audits
 
