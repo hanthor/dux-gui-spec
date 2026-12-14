@@ -117,7 +117,7 @@ out=$("$C" --check 2>&1); rc=$?; check "counts: --check flags a stale README blo
 out=$("$C" --write); rc=$?; check "counts: --write succeeds" 0 "$rc" 'counts block updated'
 out=$("$C" --check); rc=$?; check "counts: --check passes after --write" 0 "$rc" 'up to date'
 if [ "$(sed -n 1p "$T/counts/README.md")" = before ] && [ "$(tail -n1 "$T/counts/README.md")" = after ] \
-   && grep -q '| Pattern skills (`skills/\*/SKILL.md`) | 2 |' "$T/counts/README.md"; then echo "ok   counts: --write keeps text outside the block"; else echo "FAIL counts: --write damaged README"; bad=1; fi
+   && grep -qF '| Pattern skills (`skills/*/SKILL.md`) | 2 |' "$T/counts/README.md"; then echo "ok   counts: --write keeps text outside the block"; else echo "FAIL counts: --write damaged README"; bad=1; fi
 
 # gen-index.sh: lists the tree, --check detects drift, --write repairs it.
 X="$T/index"
@@ -127,7 +127,6 @@ printf -- '---\ndescription: Does things. Use when you need a | pipe\n---\n' > "
 printf -- '---\ndescription: Helper. Use to do beta work\n---\n' > "$X/skills/beta/SKILL.md"
 printf '# Colour tokens\n' > "$X/tokens/color.md"; printf 'no heading here\n' > "$X/components/button.md"
 printf '# App page\n' > "$X/reference/core-apps/app.md"; printf '# Real audit\n' > "$X/audits/real.md"; printf '# Skip me\n' > "$X/audits/TEMPLATE.md"
-G="$X/scripts/gen-index.sh"
 out=$(cd "$X" && scripts/gen-index.sh); rc=$?; check "gen-index: default prints the index" 0 "$rc" 'skills/alpha/SKILL\.md\) \| you need a \\\| pipe \|' 'TEMPLATE'
 check "gen-index: 'Use to' phrasing is accepted" 0 "$rc" '\[beta\].*\| do beta work \|'
 check "gen-index: heading-less file falls back to its basename" 0 "$rc" 'components/button\.md\) - button\.md'
