@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Niri Qt Demo
+Exec=niri-qt-demo
+Icon=org.example.NiriQtDemo
+Terminal=false
+Categories=Utility;Qt;
+StartupNotify=true

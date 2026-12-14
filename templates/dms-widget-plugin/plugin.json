@@ -1,0 +1,14 @@
+{
+    "id": "niriWorkspaceHint",
+    "name": "Niri Workspace Hint",
+    "description": "Bar pill showing the focused niri workspace, with a popout listing workspaces",
+    "version": "0.1.0",
+    "author": "Your Name",
+    "type": "widget",
+    "capabilities": ["dankbar-widget", "niri"],
+    "component": "./Widget.qml",
+    "icon": "view_column",
+    "settings": "./Settings.qml",
+    "requires_dms": ">=2.0.0",
+    "permissions": ["settings_read", "settings_write"]
+}

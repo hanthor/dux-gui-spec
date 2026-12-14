@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Niri Demo
+Comment=Minimal GTK4 app for niri
+Exec=niri-demo
+Icon=org.example.NiriDemo
+Terminal=false
+Categories=Utility;GTK;
+StartupNotify=true
