@@ -56,4 +56,13 @@ expect_clean good-flatpak
 # plugins keep working: shell plugin template is clean
 if "$L" templates/dms-widget-plugin >/dev/null; then echo "ok   good templates/dms-widget-plugin"; else echo "FAIL plugin template flagged"; bad=1; fi
 
+# check-icons.sh: multi-line DIcon blocks, .js-only names, bad directory
+CI=scripts/check-icons.sh
+out=$("$CI" "$F/bad-icons"); rc=$?
+if [ "$rc" = 1 ] && grep -qE "unknown Material Symbol 'bogus_multiline' \(.*Multi\.qml:[0-9]+:" <<<"$out"; then echo "ok   bad  bad-icons: multi-line DIcon block"; else echo "FAIL bad  bad-icons: multi-line DIcon block (rc=$rc)"; bad=1; fi
+if grep -qE "unknown Material Symbol 'bogus_js_only'" <<<"$out"; then echo "ok   bad  bad-icons: .js-only icon name"; else echo "FAIL bad  bad-icons: .js-only icon name"; bad=1; fi
+if "$CI" "$F/good-icons" >/dev/null; then echo "ok   good good-icons"; else echo "FAIL good good-icons was flagged"; "$CI" "$F/good-icons"; bad=1; fi
+"$CI" "$F/no-such-dir" >/dev/null 2>&1; rc=$?
+if [ "$rc" = 2 ]; then echo "ok   check-icons.sh: missing dir exits 2"; else echo "FAIL check-icons.sh: missing dir exits $rc, want 2"; bad=1; fi
+
 exit $bad
