@@ -3,10 +3,10 @@ import QtQuick.Controls
 
 ApplicationWindow {
     visible: true
-    width: 720
-    height: 480
-    minimumWidth: 360
-    minimumHeight: 294
+    width: 720 // lint-ok: default window size, not a layout metric
+    height: 480 // lint-ok: default window size
+    minimumWidth: 480 // lint-ok: Dux apps work from 480 px wide (reference/core-app-conventions.md)
+    minimumHeight: 294 // lint-ok: minimum window size
     title: qsTr("Niri Qt Demo")
 
     // SystemPalette follows the platform theme (qt6ct / KDE color scheme),

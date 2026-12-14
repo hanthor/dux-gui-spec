@@ -54,6 +54,6 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 
 - QML: `Theme.*` tokens only (no hex, no pixel literals); `I18n.tr`/`I18n.trFor("<pluginId>", ...)`; D* widgets from `qs.DCommon.Widgets`, never deprecated `Dank*`.
 - Every layer surface gets a namespace `<project>:<surface>`; Top for chrome, Overlay to beat fullscreen, keyboard `None` unless typing.
-- Apps: app-id == reverse-DNS desktop file name; usable at 480 px wide (core apps' minimum; 360 is the GNOME floor, reference/core-app-conventions.md); no tray dependence; portals for dialogs; named colors only.
+- Apps: app-id == reverse-DNS desktop file name; usable at 480 px wide (the rule: Dux core apps measure 480-500; 360 is only the narrowest the platform supports, for compact single-column apps; reference/core-app-conventions.md); no tray dependence; portals for dialogs; named colors only.
 - Validate before claiming done: `scripts/validate-plugin.py`, `scripts/validate-theme.py`, `scripts/lint-app.sh`, `scripts/check-icons.sh`.
 - Say "unverified" for anything not read in source or docs.

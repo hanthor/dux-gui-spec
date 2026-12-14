@@ -1,0 +1,5 @@
+app-id: org.example.Fixture
+finish-args:
+  - --socket=wayland
+  - --device=all
+  - --talk-name=org.freedesktop.Flatpak

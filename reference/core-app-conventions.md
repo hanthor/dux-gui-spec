@@ -51,7 +51,7 @@ Window pattern for regular apps (Dux Files, Settings): hostSurface fill (optiona
 
 | Written rule | Practice in core apps | Verdict |
 |---|---|---|
-| "Apps must work at 360 px wide" (SKILL.md) | Settings min 500 (`SettingsMetrics.windowMinWidth`), Files min 480 (`smallBreakpoint`), launcher micro 500; below ~836 settings turns single-pane | Raised: design for 480 (a 1/3 niri column at 1440p), compact layout below 836; 360 is a stretch goal, not what core apps do |
+| "Apps must work at 360 px wide" (SKILL.md) | Settings min 500 (`SettingsMetrics.windowMinWidth`), Files min 480 (`smallBreakpoint`), launcher micro 500; below ~836 settings turns single-pane | Resolved rule: **480 is the minimum width Dux apps design for** (a 1/3 niri column at 1440p; compact layout below 836). 360 is the narrowest the platform supports, an option for compact single-column apps only, never required |
 | "No pixel literals" (SKILL.md) | None in widgets, but named literals in per-surface `*Metrics` singletons | Refine: literals allowed only in one Metrics singleton; lint now flags literals in spacing/radius/margins/padding/size |
 | Cards radius 12 (SHAPES.md, earlier token page) | Dash cards 12, but popouts/windows/settings pane 16 and grouped rows 16 outer / 4 inner | 12 is for free-standing cards only |
 | Material 3 touch target 48 | Buttons 40 / 32 / 28 high; only rows and CC tiles reach 48-64 | Desktop density wins; use 48 only for touch/list rows |

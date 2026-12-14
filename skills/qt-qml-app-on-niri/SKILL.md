@@ -13,7 +13,7 @@ description: Build or adapt a Qt 6 / Qt Quick or Quickshell-runtime (Dux-style) 
 
 ## Plain Qt checklist
 1. `QGuiApplication::setDesktopFileName("org.example.App")` == desktop file basename (templates/qt-quick verified: sway `app_id`).
-2. `QT_QPA_PLATFORM=wayland` is the default on Wayland; do not force `xcb`. Use `minimumWidth/Height` about 360x294.
+2. `QT_QPA_PLATFORM=wayland` is the default on Wayland; do not force `xcb`. Set `minimumWidth` 480 (the Dux rule; 360 only for a compact single-column app) and `minimumHeight` about 294.
 3. Colors: `SystemPalette`/palette roles; session sets `QT_QPA_PLATFORMTHEME` (qt6ct or qtengine) - see theming-matugen.
 4. Let the platform plugin decorate; no `FramelessWindowHint` fake bars.
 5. Dialogs: parent them (`transientParent`); file dialogs via portal (`QFileDialog`/Qt Quick `FileDialog` use xdg portal when `QT_QPA_PLATFORMTHEME` supports it: unverified per setup).

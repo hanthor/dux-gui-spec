@@ -53,7 +53,7 @@ WAYLAND_DEBUG=client ./target/debug/niri-layer-shell-example 2>&1 | grep -E 'get
 
 ## Everyone: before calling it done
 - [ ] `scripts/lint-app.sh <dir>` clean (or each finding understood); deeper pass [skills/dux-audit](skills/dux-audit/SKILL.md)
-- [ ] app-id == desktop file name; window usable at 480 px wide (360 if you can); works with no tray
+- [ ] app-id == desktop file name; window usable at 480 px wide (compact single-column apps may go down to 360); works with no tray
 - [ ] colors only from tokens / named colors; flip dark/light and change the wallpaper: it follows ([skills/theming-matugen](skills/theming-matugen/SKILL.md))
 - [ ] layer surfaces have a namespace; `niri msg layers` shows it; a fullscreen window does not leave your overlay stranded
 - [ ] packaging: [skills/packaging](skills/packaging/SKILL.md); plugins/themes: [skills/dux-registry-publishing](skills/dux-registry-publishing/SKILL.md)

@@ -27,7 +27,7 @@ Measured from `quickshell/Common/Theme.qml` (dux-shell@7c1023d, `Theme.qml:N` be
 | 16, handle 4x28 (gap 6); M 40/52, L 56/68 | `sliderTrackHeight`, `sliderHandleWidth/Height`, `sliderTrackHeightS` 24 (expressive) | :1303-1315 | Classic style keeps 16/28 |
 | 64 tab min, indicator 3 | `tabMinWidth`, `tabIndicatorHeight` | :1369-1370 | tabs: `fontSizeMedium` Medium, radius `cornerRadiusM` (DTabBar.qml:82-116) |
 | 560 | `dialogMaxWidth` | :1362 | dialog padding `spacingL`, radius `cornerRadiusXL` (28) |
-| 480 / 768 | `smallBreakpoint` / `mediumBreakpoint` | :1296-1297 | Dux Files min width = 480 |
+| 480 / 768 | `smallBreakpoint` / `mediumBreakpoint` | :1296-1297 | Dux Files min width = 480 (the Dux app minimum; 360 only for compact apps) |
 | 4 / 8 / 12 / -4.. | `densityStepS/M/XS` = `densityLevel` x 4 / 8 / 2 | :1221-1223 | levels spacious +1, comfortable 0, compact -1, dense -2; only surface metrics add them |
 
 ## Typography

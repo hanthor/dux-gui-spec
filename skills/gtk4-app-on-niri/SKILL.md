@@ -10,7 +10,7 @@ The GNOME HIG-level work (widgets, Blueprint, preferences, Flatpak manifests) li
 
 ## Delta checklist
 1. **app-id** = `application_id` = desktop file basename (templates/gtk4-python: verified `app_id` under sway).
-2. **Size floor 360x294** (`set_size_request`) - a niri column can be 1/3 of a monitor; adaptive layout via `AdwBreakpoint`.
+2. **Size floor 480x294** (`set_size_request`; the Dux rule - core apps measure 480-500, and a niri column can be 1/3 of a monitor; 360 only for a compact single-column app); adaptive layout via `AdwBreakpoint`.
 3. **Decorations**: keep `AdwHeaderBar`; do not add a second title bar; no minimize assumptions (decorations-csd-ssd).
 4. **Colors**: named libadwaita colors only. On DMS, `~/.config/gtk-4.0/dank-colors.css` recolors via the user's gtk.css import
    (theming-matugen). Do not override `accent_bg_color` etc. in app CSS. Light/dark through `Adw.StyleManager` - it follows the portal.

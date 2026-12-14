@@ -25,7 +25,7 @@ Modeled on `gnome-gui-spec`. Start at [SKILL.md](SKILL.md) (router), [QUICKSTART
 | Core-app pages (`reference/core-apps/`) | 9 |
 | Real-artifact audits (`audits/`, excl. template) | 12 |
 | Verified templates (`templates/`) | 5 |
-| Scripts (`scripts/`) | 7 |
+| Scripts (`scripts/`) | 8 |
 <!-- counts:end -->
 
 ## Honesty notes

@@ -12,7 +12,7 @@ Concepts: [../../reference/niri-concepts.md](../../reference/niri-concepts.md).
 
 | Area | Native behaviour | Port smell | Details |
 |------|------------------|-----------|---------|
-| Size | Works from 480 px wide (Dux core apps' minimum: Files 480, Settings 500; 360 is the GTK/GNOME stretch floor) up to a full monitor; default column is half a monitor, presets 1/3, 1/2, 2/3 (`resources/default-config.kdl:126-142`) | fixed 1280x800, min width > 480, content clipped when narrow | tokens/spacing-type-radius.md |
+| Size | Works from 480 px wide (the rule: Dux core apps measure 480-500, Files 480, Settings 500; 360 is only the narrowest the platform supports, for compact single-column apps) up to a full monitor; default column is half a monitor, presets 1/3, 1/2, 2/3 (`resources/default-config.kdl:126-142`) | fixed 1280x800, min width > 480, content clipped when narrow | tokens/spacing-type-radius.md |
 | Position | never positions itself | `gtk_window_move`, `setGeometry(x,y,..)`, xdotool/wmctrl | niri-window-rules |
 | Identity | reverse-DNS app-id == desktop file name == `StartupWMClass`; stable, unique | app-id `python3`, `electron`, `Main`; changing id between releases | components/desktop-entry.md |
 | Decorations | follows xdg-decoration; no fake title bar when SSD is offered; square corners when tiled/maximized | custom CSD drawn on top of compositor decorations; hard-coded rounded corners | decorations-csd-ssd |

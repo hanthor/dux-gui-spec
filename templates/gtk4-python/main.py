@@ -24,12 +24,12 @@ class Window(Adw.ApplicationWindow):
     def __init__(self, **kwargs):
         super().__init__(title="Niri Demo", default_width=720, default_height=480, **kwargs)
         # Narrow floor: niri columns can be 1/3 of a monitor.
-        self.set_size_request(360, 294)
+        self.set_size_request(480, 294)
         header = Adw.HeaderBar()
         page = Adw.StatusPage(
             icon_name="applications-system-symbolic",
             title="Hello niri",
-            description="Resize the column with Mod+R; this window keeps working at 360 px.",
+            description="Resize the column with Mod+R; this window keeps working at 480 px.",
         )
         view = Adw.ToolbarView(content=page)
         view.add_top_bar(header)

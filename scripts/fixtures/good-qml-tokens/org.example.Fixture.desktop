@@ -3,3 +3,4 @@ Type=Application
 Name=Fixture
 Exec=fixture
 Icon=applications-system
+StartupWMClass=org.example.Fixture
