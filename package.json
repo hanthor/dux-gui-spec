@@ -1,0 +1,12 @@
+{
+  "name": "dux-gui-spec",
+  "version": "0.1.0",
+  "description": "Build, audit, and fix Dux Shell (formerly DankMaterialShell) plugins, widgets, themes and settings panels in Quickshell QML, and GTK/Qt apps that look right and behave well under Dux on the niri compositor: verified tokens, component pages, pattern skills, real-artifact audits, lint scripts. Counts live in README.md (scripts/counts.sh).",
+  "keywords": ["pi-package", "dux", "dux-shell", "dms", "dankmaterialshell", "quickshell", "niri", "wayland", "layer-shell", "material-3", "matugen", "gui", "design-system"],
+  "author": "hanthor",
+  "license": "Apache-2.0",
+  "repository": "github.com/hanthor/dux-gui-spec",
+  "pi": {
+    "skills": ["./skills"]
+  }
+}
