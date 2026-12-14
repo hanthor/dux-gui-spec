@@ -41,7 +41,7 @@ GTK mapping highlights (gtk-colors.css): `accent_bg_color` = M3 `primary`,
 
 Runtime color feed for non-GTK/Qt apps: DMS writes
 `$XDG_CACHE_HOME/dms/dms-colors.json` (Theme.qml:25,2502); Dux Files reads it and
-falls back to a stock theme when absent (dux-files `quickshell/Common/Theme.qml:49-56`).
+falls back to a stock theme when absent (dux-files `quickshell/Common/Theme.qml:49-56`; the stock hex values are not recorded here, see [reference/unverified.md](../reference/unverified.md)).
 Dark/light follows `org.freedesktop.appearance color-scheme` (portal) and
 `org.gnome.desktop.interface color-scheme` (DMS sets it via gsettings/dconf,
 PortalService.qml:156). Details: [../skills/theming-matugen/SKILL.md](../skills/theming-matugen/SKILL.md).

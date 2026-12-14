@@ -8,7 +8,7 @@ description: Audit a GUI app or Dux shell plugin for Dux-nativeness (on the niri
 Budget: read only the rows you run. Quick pass first: `scripts/lint-app.sh <dir>` (then `scripts/validate-plugin.py`, `scripts/check-icons.sh` for plugins).
 
 ## Step 0 - classify
-`plugin.json` present => shell plugin (QML). `PanelWindow`/layer-shell code => shell piece / layer client. Else regular app (GTK/Qt/QML/Rust).
+`plugin.json` present => shell plugin (QML). `PanelWindow`/layer-shell code => shell piece / layer client. Else regular app (GTK/Qt/QML/Rust); a QML app with no plugin.json is a `qml-app` (lint runs the QML rules; installers/kiosks: skills/standalone-quickshell-apps).
 
 ## Step 1 - categories
 | # | Category | Look for | Reference |

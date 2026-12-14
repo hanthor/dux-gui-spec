@@ -23,6 +23,7 @@ Read ONLY the one or two files your task needs. Do not read INDEX.md unless rout
 | What "native" means here | `skills/dux-native-ness/SKILL.md` |
 | GTK4/libadwaita app | `skills/gtk4-app-on-niri/SKILL.md` |
 | Qt / QML / Quickshell-runtime app | `skills/qt-qml-app-on-niri/SKILL.md` |
+| Kiosk / installer / standalone Quickshell app outside the shell | `skills/standalone-quickshell-apps/SKILL.md` |
 | Rust layer-shell client | `skills/rust-layer-shell-client/SKILL.md` |
 | Layer, anchors, keyboard focus, namespace | `skills/layer-shell-surfaces/SKILL.md` |
 | Window rules, app-id, include files | `skills/niri-window-rules/SKILL.md` |

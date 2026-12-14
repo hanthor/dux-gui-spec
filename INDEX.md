@@ -22,6 +22,7 @@
 | [qt-qml-app-on-niri](skills/qt-qml-app-on-niri/SKILL.md) | making a Qt/QML app native on niri, or choosing between plain Qt Quick and the Dux/Quickshell runtime for an app. |
 | [quickshell-basics](skills/quickshell-basics/SKILL.md) | writing QML for a Quickshell-based shell or app outside DMS conventions, or when a plain-quickshell concept is needed before touching DMS. |
 | [rust-layer-shell-client](skills/rust-layer-shell-client/SKILL.md) | asked for a Rust niri companion app or bar/launcher component. |
+| [standalone-quickshell-apps](skills/standalone-quickshell-apps/SKILL.md) | an app is its own Quickshell instance (not a plugin, not Dux Files), owns the whole screen, or must take its look from DMS without running inside it. |
 | [theming-matugen](skills/theming-matugen/SKILL.md) | an app does not recolor with the wallpaper, ignores dark mode, or when adding theme support to a new app. |
 
 ## tokens
@@ -95,6 +96,7 @@
 - [scripts/counts.sh](scripts/counts.sh)
 - [scripts/gen-index.sh](scripts/gen-index.sh)
 - [scripts/lint-app.sh](scripts/lint-app.sh)
+- [scripts/test-lint.sh](scripts/test-lint.sh)
 - [scripts/validate-docs.py](scripts/validate-docs.py)
 - [scripts/validate-plugin.py](scripts/validate-plugin.py)
 - [scripts/validate-theme.py](scripts/validate-theme.py)

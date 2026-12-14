@@ -53,7 +53,7 @@ shell surfaces and tiled windows share corners (see
 [../audits/dms-niri-service.md](../audits/dms-niri-service.md)).
 
 Rules (SHAPES.md): pills and round controls use `Theme.fullRadius(w,h)`, not a
-literal; buttons use `Theme.buttonRadius(...)`; cards 12, dialogs 28, text
+literal; buttons use `Theme.buttonRadius(...)`; cards 12, dialogs 28 (an in-window modal card counts as a dialog: 28, max width 560; cards inside it 12), text
 fields 4, tooltips 4, filter chips 8.
 
 ## Motion

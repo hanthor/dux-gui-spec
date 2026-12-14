@@ -5,11 +5,12 @@ description: Build or adapt a Qt 6 / Qt Quick or Quickshell-runtime (Dux-style) 
 
 # Skill: Qt / QML app on niri
 
-## Two routes
+## Three routes
 | Route | Pick when | Example |
 |-------|-----------|---------|
 | **Plain Qt 6 Quick/Widgets** (CMake, `ApplicationWindow`) | normal app, KDE/Qt ecosystem, wants platform-theme integration | templates/qt-quick; qt6ct (Widgets) audit |
 | **Quickshell runtime app** (`FloatingWindow` + Go/other daemon over unix socket, `libdux-qt-base`) | wants DCommon M3 widgets, DMS color feed, same look as the Dux suite | Dux Files (audits/dux-files.md) |
+| **Standalone Quickshell app** (own copy of components, often Flatpak; kiosk/installer) | outside the shell, own app-id, may own the screen | [standalone-quickshell-apps](../standalone-quickshell-apps/SKILL.md) |
 
 ## Plain Qt checklist
 1. `QGuiApplication::setDesktopFileName("org.example.App")` == desktop file basename (templates/qt-quick verified: sway `app_id`).

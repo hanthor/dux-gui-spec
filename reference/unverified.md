@@ -2,6 +2,7 @@
 
 Resolved items moved to [open-questions.md](open-questions.md) with their sources. What remains:
 
+- Outside-the-shell apps: no Dux doc says how an app obtains `reduceMotion` (shell user setting); the stock-palette hex fallback of `Common/Theme.qml:49-56` is not recorded; whether Qt Quick `Popup` works under Quickshell `FloatingWindow`; niri `open-fullscreen` not re-verified (skills/standalone-quickshell-apps).
 - **Nothing here was run inside a live niri or a live DMS.** Templates were run under a headless sway (layer-shell, xdg-shell, app-id) and compiled; see QUICKSTART verification notes. niri-specific behaviour is from its docs/source only.
 - DMS plugin templates: manifest validated with `scripts/validate-plugin.py`, QML parsed with `qmlformat`; not loaded by a running `dms`.
 - Quickshell docs site pages were unreachable (404); API facts come from quickshell `src/`.

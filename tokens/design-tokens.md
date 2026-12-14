@@ -20,7 +20,7 @@ Measured from `quickshell/Common/Theme.qml` (dux-shell@7c1023d, `Theme.qml:N` be
 | 40 | `menuItemHeight` | :1324 | context-menu row; `Style.menuRowHeight` adds density |
 | 48 (+density) | `fieldHeightLarge` | :1391 | search pill (launcher, settings search); `fieldHeight` = `round(fontSizeMedium*3)` = 42 |
 | 1 / 2 | `outlineWidth` / `outlineWidthFocused` | :1325-1326 | borders, focused border; `dividerWidth` 1 |
-| 3 / 1.5 | `focusRingOffset` / `focusRingWidth` (user setting, default 1.5, colour `primary`) | :1329, SettingsSpec.js:675 | focus ring is drawn `focusRingOffset` outside the control |
+| 3 / 1.5 | `focusRingOffset` / `focusRingWidth` (user setting, default 1.5, colour `primary`; an app outside the shell cannot read the setting: use 1.5 at offset 3, see skills/standalone-quickshell-apps) | :1329, SettingsSpec.js:675 | focus ring is drawn `focusRingOffset` outside the control |
 | 6 | `scrollbarThickness` | :1397 | gap `spacingXS`, hides after 1200 ms |
 | 300 / 400 ms | `tooltipMaxWidth` / `tooltipDelay` | :1394-1395 | tooltip padding 12 x 8, radius `cornerRadiusXS`, text `fontSizeSmall` (DTooltipV2.qml:184-214) |
 | 52x32, thumb 16/24/28 | `switchTrackWidth/Height`, `switchThumbUnselected/Selected/Pressed` | :1316-1321 | outline 2 |
