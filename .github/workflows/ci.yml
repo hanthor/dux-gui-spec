@@ -22,7 +22,7 @@ jobs:
       - name: shellcheck
         run: shellcheck scripts/*.sh
       - name: Python scripts compile
-        run: python3 -I -m py_compile scripts/validate-plugin.py scripts/validate-theme.py scripts/validate-docs.py
+        run: python3 -I -B -c "import ast,sys;[ast.parse(open(f).read()) for f in sys.argv[1:]]" scripts/validate-plugin.py scripts/validate-theme.py scripts/validate-docs.py
       - name: Templates validate
         run: |
           python3 -I scripts/validate-plugin.py templates/dms-widget-plugin

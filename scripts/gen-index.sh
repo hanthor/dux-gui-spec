@@ -35,7 +35,7 @@ gen() {
   echo; echo "## Templates (each verified; see QUICKSTART.md)"; echo
   for d in templates/*/; do echo "- [$d]($d)"; done
   echo; echo "## Scripts"; echo
-  for f in scripts/*; do echo "- [$f]($f)"; done
+  for f in scripts/*.sh scripts/*.py; do echo "- [$f]($f)"; done
 }
 
 case "${1:-}" in
